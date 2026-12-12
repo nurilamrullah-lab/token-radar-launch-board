@@ -458,8 +458,7 @@ const FARM_TX_COUNT = 4;
 
 const COMPLEX_CATEGORIES = new Set(['Derivatives', 'Interest Rate Derivatives', 'Options Vault', 'Perpetuals', 'Leveraged Farming']);
 
-function farmTimeMinFor(p: SnapProtocol): number {
-  const chainExtra = 5 * (Math.min(p.chains.length, 4) - 1);
+export function farmTimeMinFor(p: SnapProtocol): number {  const chainExtra = 5 * (Math.min(p.chains.length, 4) - 1);
   const complexExtra = p.category !== null && COMPLEX_CATEGORIES.has(p.category) ? 10 : 0;
   return 80 + Math.max(0, chainExtra) + complexExtra;
 }
