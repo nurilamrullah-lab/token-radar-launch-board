@@ -1,10 +1,8 @@
 # Token Launch Radar
 
 [![make.fun](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
-<!-- The two repo badges below need the GitHub owner and repo name filled in before submit:
-[![rank](https://make.fun/badge/token-radar-01/nurilamrullah-lab/token-radar-launch-board/rank.svg)](https://make.fun/bounty/token-radar-01)
-[![reward](https://make.fun/badge/token-radar-01/nurilamrullah-lab/token-radar-launch-board/reward.svg)](https://make.fun/bounty/token-radar-01)
--->
+[![rank](https://make.fun/badge/token-radar-01/nurilamrullah-lab/token-radar-launch-board/rank.svg)](https://make.fun/bounty/token-radar-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/nurilamrullah-lab/token-radar-launch-board/reward.svg)](https://make.fun/bounty/token-radar-01?utm_source=github&utm_medium=readme&utm_campaign=token-radar-01)
 
 A token launch radar for make.fun: it reads a frozen DefiLlama snapshot of
 758 protocols, ranks the pre-token ones by an implied launch value, and
