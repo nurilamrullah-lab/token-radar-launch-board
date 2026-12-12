@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Launch Radar</h1>
+    <p class="sub">Pre-token protocols, ranked by what a token would be worth if the protocol's record stayed as it is.</p>
+    <p class="meta" id="metaLine">Loading snapshot…</p>
+  </div>
+  <div class="score" id="headStats" aria-label="Board summary"></div>
+</header>
+
+<section class="controls" aria-label="Filter and sort">
+  <label>Search <input id="q" type="search" placeholder="protocol name or slug" autocomplete="off"></label>
+  <label>Category <select id="cat"><option value="">All categories</option></select></label>
+  <label>Chain <select id="chain"><option value="">All chains</option></select></label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <label>Sort <select id="sort">
+    <option value="rank">Implied value (rank)</option>
+    <option value="tvl">TVL, high to low</option>
+    <option value="growth">7-day growth</option>
+    <option value="name">Name A–Z</option>
+  </select></label>
+  <span class="count" id="rowCount"></span>
+</section>
+
+<div class="layout">
+  <main>
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th data-sort="tvl">TVL</th>
+        <th data-sort="growth">7d</th>
+        <th data-sort="rank">Implied value</th>
+        <th>Band</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a row for its detail view and farm plan. Implied values are this radar's estimates, not a promise that a token will launch.</p>
+  </main>
+  <aside id="detail" aria-label="Protocol detail" hidden></aside>
+</div>
+
+<section class="method" aria-label="Method">
+  <h2>How the radar scores</h2>
+  <p id="methodText"></p>
+  <dl id="fitStats"></dl>
+  <h2>What “pre-token” means here</h2>
+  <p>A protocol is listed as pre-token because its DefiLlama record carries no token — no market cap, no CoinGecko id, no symbol — not because it has none. Wrapped, staked, bridged and exchange products are left out: they are products of a token that already trades. The board covers all 40 protocols on the snapshot's watchlist, plus the largest remaining pre-token protocols below its floor.</p>
+  <p class="disclaimer">Nothing here predicts whether or when a token is issued, and no farm step promises a token or an airdrop. Values are estimates from one frozen snapshot; do your own checks before using any protocol, and never deposit money you cannot afford to lose.</p>
+</section>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
