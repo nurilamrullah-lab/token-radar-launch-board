@@ -42,6 +42,7 @@
         <th data-sort="growth">7d</th>
         <th data-sort="rank">Implied value</th>
         <th>Band</th>
+        <th>Rank range</th>
       </tr></thead>
       <tbody id="rows"></tbody>
     </table>
@@ -53,6 +54,7 @@
 <section class="method" aria-label="Method">
   <h2>How the radar scores</h2>
   <p id="methodText"></p>
+  <p>The size curve is a Huber robust regression, so a few outlier market caps cannot drag the fit — log10 value = {{HUBER_INTERCEPT}} + {{HUBER_SLOPE}} × log10 TVL, with the plain OLS fit beside it at {{OLS_INTERCEPT}} + {{OLS_SLOPE}}. The curve is checked held-out: 5-fold cross-validation of the full blended estimator on the traded protocols gives an out-of-sample RMSE of {{CV_BLEND_RMSE}} dex, with {{CV_BLEND_WITHIN}}% of held-out values within ±0.5 dex. Every row also carries a bootstrap rank range from {{BOOTSTRAP_REPS}} resamples of the traded set (fixed seed), and every farm plan states its estimated gas cost in USD and its time, with a costed economics line comparing plan cost with the implied value band. Gas figures are rough planning estimates per chain, not live prices. (Numbers in this paragraph are filled in by the build from the fitted model, so they always match the pipeline's output.)</p>
   <dl id="fitStats"></dl>
   <h2>What “pre-token” means here</h2>
   <p>A protocol is listed as pre-token because its DefiLlama record carries no token — no market cap, no CoinGecko id, no symbol — not because it has none. Wrapped, staked, bridged and exchange products are left out: they are products of a token that already trades. The board covers all 40 protocols on the snapshot's watchlist, plus the largest remaining pre-token protocols below its floor.</p>

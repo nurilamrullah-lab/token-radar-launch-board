@@ -62,7 +62,7 @@ h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -0.02em; }
 .layout { display: flex; gap: 0; align-items: flex-start; }
 main { flex: 1; min-width: 0; padding: 0 28px 20px; }
 table { width: 100%; border-collapse: collapse; }
-th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th, td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
 th[data-sort] { cursor: pointer; }
 th[data-sort]:hover { color: var(--ink); }
@@ -101,7 +101,7 @@ aside ol li { margin-bottom: 8px; }
 aside .close { float: right; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 6px; padding: 2px 8px; cursor: pointer; }
 aside .note { color: var(--faint); font-size: 12.5px; }
 body.with-detail th:nth-child(4), body.with-detail td:nth-child(4),
-body.with-detail th:nth-child(8), body.with-detail td:nth-child(8) { display: none; }
+body.with-detail th:nth-child(9), body.with-detail td:nth-child(9) { display: none; }
 .badge {
   display: inline-block;
   background: var(--accent-dim);

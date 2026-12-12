@@ -39,15 +39,20 @@
   document.getElementById('headStats').innerHTML =
     '<div><b>' + rows.length + '</b><span>board rows</span></div>' +
     '<div><b>' + meta.watchlist + '</b><span>watchlist covered</span></div>' +
-    '<div><b>' + money(top.implied_value_usd) + '</b><span>top implied value</span></div>';
+    '<div><b>' + money(top.implied_value_usd) + '</b><span>top implied value</span></div>' +
+    '<div><b>' + meta.fit.cv_blend_rmse_dex.toFixed(2) + ' dex</b><span>held-out error (5-fold)</span></div>';
 
   document.getElementById('methodText').textContent = meta.method;
 
   var fit = meta.fit;
   document.getElementById('fitStats').innerHTML =
-    '<div><dt>Peer curve</dt><dd>log10 value = ' + fit.intercept.toFixed(3) + ' + ' + fit.slope.toFixed(3) + ' × log10 TVL</dd></div>' +
+    '<div><dt>Peer curve (Huber robust)</dt><dd>log10 value = ' + fit.intercept.toFixed(3) + ' + ' + fit.slope.toFixed(3) + ' × log10 TVL</dd></div>' +
+    '<div><dt>Same curve (plain OLS)</dt><dd>log10 value = ' + fit.ols_intercept.toFixed(3) + ' + ' + fit.ols_slope.toFixed(3) + ' × log10 TVL</dd></div>' +
     '<div><dt>Traded peers fitted</dt><dd>' + fit.traded_protocols + '</dd></div>' +
     '<div><dt>Fit spread</dt><dd>±' + fit.resid_sd_dex.toFixed(2) + ' dex</dd></div>' +
+    '<div><dt>Held-out error, full estimator (5-fold)</dt><dd>' + fit.cv_blend_rmse_dex.toFixed(2) + ' dex RMSE · ' + Math.round(fit.cv_blend_within_half_dex * 100) + '% within ±0.5 dex</dd></div>' +
+    '<div><dt>Held-out error, Huber curve only (5-fold)</dt><dd>' + fit.cv_rmse_dex.toFixed(2) + ' dex RMSE</dd></div>' +
+    '<div><dt>Rank range</dt><dd>bootstrap, ' + fit.bootstrap_reps + ' resamples</dd></div>' +
     '<div><dt>Median peer multiple</dt><dd>' + fit.median_multiple.toFixed(3) + '× TVL</dd></div>';
 
   var catSel = document.getElementById('cat');
@@ -117,11 +122,12 @@
         (r.on_watchlist ? '<span class="wl">WATCHLIST</span>' : '') +
         '<br><span class="slug">' + esc(r.slug) + '</span></td>' +
         '<td>' + esc(r.category || '—') + '</td>' +
-        '<td>' + esc(r.chains.slice(0, 3).join(', ')) + (r.chains.length > 3 ? ' +' + (r.chains.length - 3) : '') + '</td>' +
+        '<td>' + esc(r.chains.slice(0, 2).join(', ')) + (r.chains.length > 2 ? ' +' + (r.chains.length - 2) : '') + '</td>' +
         '<td class="num">' + money(r.tvl_usd) + '</td>' +
         '<td class="num">' + g + '</td>' +
         '<td class="num"><b>' + money(r.implied_value_usd) + '</b></td>' +
         '<td class="band">' + money(r.implied_low_usd) + ' – ' + money(r.implied_high_usd) + '</td>' +
+        '<td class="band">#' + r.rank_low + ' – #' + r.rank_high + '</td>' +
         '</tr>';
     });
     tbody.innerHTML = html;
@@ -147,7 +153,8 @@
       '<p class="slug">' + esc(r.slug) + ' · rank #' + r.rank +
       (r.on_watchlist ? ' · <span class="badge">ON WATCHLIST</span>' : '') + '</p>' +
       '<div class="big">' + moneyFull(r.implied_value_usd) + '</div>' +
-      '<p class="bandline">Implied value band ' + moneyFull(r.implied_low_usd) + ' – ' + moneyFull(r.implied_high_usd) + '</p>' +
+      '<p class="bandline">Implied value band ' + moneyFull(r.implied_low_usd) + ' – ' + moneyFull(r.implied_high_usd) + ' · bootstrap rank range #' + r.rank_low + ' – #' + r.rank_high + '</p>' +
+      '<p class="bandline">Farm economics: about $' + r.farm_cost_usd.toFixed(2) + ' gas, about ' + r.farm_time_min + ' minutes over 4 weeks</p>' +
       '<dl>' +
       '<dt>Category</dt><dd>' + esc(r.category || '—') + '</dd>' +
       '<dt>Chains</dt><dd>' + esc(r.chains.join(', ')) + '</dd>' +
@@ -159,6 +166,7 @@
       '<dt>Maturity factor</dt><dd>×' + r.maturity_mult.toFixed(3) + '</dd>' +
       '</dl>' +
       '<h3>Farm plan</h3><ol>' + steps + '</ol>' +
+      '<p class="note">' + esc(r.farm_econ) + '</p>' +
       '<p class="note">Pre-token by record: this protocol\'s DefiLlama entry carries no token. That is not proof it has none, and no step here promises a token.</p>';
     detailEl.hidden = false;
     document.getElementById('closeDetail').addEventListener('click', function () {

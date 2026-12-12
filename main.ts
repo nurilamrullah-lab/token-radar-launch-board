@@ -13,7 +13,7 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { boardSelfCheck, buildRadarBoard, dataScript, parseSnapDoc } from './lib/peer-model.ts';
+import { boardSelfCheck, buildRadarBoard, dataScript, parseSnapDoc, BOOTSTRAP_REPS } from './lib/peer-model.ts';
 import { buildDossier } from './vendor/makefun-board.ts';
 
 const repoRoot = fileURLToPath(new URL('.', import.meta.url));
@@ -69,6 +69,29 @@ function mirrorDir(from: string, to: string): string[] {
 }
 
 mirrorDir(join(repoRoot, 'dashboard'), join(outDir, 'dashboard'));
+
+/**
+ * Fill the method paragraph's numbers in the copied index.html from the
+ * fitted model, so the dossier text carries the pipeline's own computed
+ * values (never hand-typed numbers that can drift). Fail if a token
+ * survives unfilled.
+ */
+const dashIndex = join(outDir, 'dashboard', 'index.html');
+let dashHtml = readFileSync(dashIndex, 'utf8');
+const fill: Record<string, string> = {
+  HUBER_INTERCEPT: build.fit.intercept.toFixed(3),
+  HUBER_SLOPE: build.fit.slope.toFixed(3),
+  OLS_INTERCEPT: build.fit.olsIntercept.toFixed(3),
+  OLS_SLOPE: build.fit.olsSlope.toFixed(3),
+  CV_BLEND_RMSE: build.fit.cvBlendRmseDex.toFixed(2),
+  CV_BLEND_WITHIN: String(Math.round(build.fit.cvBlendWithinHalfDex * 100)),
+  BOOTSTRAP_REPS: String(BOOTSTRAP_REPS),
+};
+for (const [key, value] of Object.entries(fill)) {
+  dashHtml = dashHtml.split(`{{${key}}}`).join(value);
+}
+if (dashHtml.includes('{{')) fail('dashboard/index.html still holds an unfilled {{...}} token after the fit fill');
+writeFileSync(dashIndex, dashHtml, 'utf8');
 const shots = mirrorDir(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'));
 if (shots.length < 3) {
   fail(`screenshots/ holds ${shots.length} image${shots.length === 1 ? '' : 's'}: hand in 3, the board, a detail view and a filtered view`);
