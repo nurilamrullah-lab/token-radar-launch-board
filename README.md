@@ -14,8 +14,9 @@ shows a reader how to farm each one.
 
 Peer-calibrated, fitted from the snapshot alone (`lib/peer-model.ts`):
 
-- A log-log curve of market cap on TVL, fitted on the 144 traded protocols
-  in the snapshot.
+- A log-log curve of market cap on TVL, fitted on the 128 traded protocols
+  with a positive market cap in the snapshot (144 record a market cap at
+  all; 15 of them record $0).
 - Each category's median market-cap / TVL multiple, from its own traded
   members (at least 5, else the global median).
 - Implied value = the geometric mean of those two predictors, times a
